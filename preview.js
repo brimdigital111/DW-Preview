@@ -38,6 +38,11 @@
       card.style.setProperty("--p", ((a - START) / (END - START)) * 100 + "%");
     });
   }
+  // Trust strip: swap missing logo images for wordmarks
+  document.querySelectorAll("img.trust-logo").forEach(function (img) {
+    var swap = function () { var s = document.createElement("span"); s.className = "trust-logo whitespace-nowrap font-display text-xl font-extrabold tracking-tight text-foreground/35 sm:text-2xl"; s.textContent = img.getAttribute("data-name") || img.alt; img.replaceWith(s); };
+    if (img.complete && img.naturalWidth === 0) swap(); else img.addEventListener("error", swap);
+  });
   // Hero counters (rendered as 0 without the app runtime)
   var counts = { "Years advising": [20, "", "+"], "Advised on": [2, "R", "bn+"], "Senior advisor": [1, "", ""] };
   document.querySelectorAll("#top dl > div").forEach(function (d) {
