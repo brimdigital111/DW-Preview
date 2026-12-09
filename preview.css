@@ -1,5 +1,6 @@
 /* Preview-only overrides: this snapshot runs without the React runtime. */
-[style*="opacity:0"], [style*="opacity: 0"] { opacity: 1 !important; transform: none !important; }
+html:not(.pv-anim) [style*="opacity:0"], html:not(.pv-anim) [style*="opacity: 0"] { opacity: 1 !important; transform: none !important; }
+/* no-JS safety for the 333 page draw-ins is handled in preview.js */
 .preview-note { position: fixed; left: 50%; bottom: 12px; z-index: 90; transform: translateX(-50%); background: #0d0d0d; color: #fff; font: 500 12px/1 "Hanken Grotesk", system-ui, sans-serif; letter-spacing: .04em; padding: 8px 14px; border-radius: 999px; opacity: .85; pointer-events: none; }
 @media (max-width: 767px) { .preview-note { bottom: auto; top: 72px; } }
 .pv-drawer { position: fixed; inset: 0; z-index: 80; display: none; }
